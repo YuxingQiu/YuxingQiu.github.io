@@ -82,11 +82,17 @@
 
         .nav a {
             color: var(--text);
+            cursor: pointer;
         }
 
         .nav a:hover,
         .nav a:focus {
             color: var(--accent);
+        }
+
+        .nav a.active {
+            color: var(--accent);
+            font-weight: 600;
         }
 
         main {
@@ -310,6 +316,99 @@
             font-size: 0.9rem;
         }
 
+        /* CV Section - Timeline style inspired by fen9.github.io/cv */
+        .cv-section {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .cv-section:last-child {
+            border-bottom: 0;
+        }
+
+        .cv-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .cv-entry {
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr);
+            gap: 20px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .cv-entry:last-child {
+            border-bottom: none;
+        }
+
+        .cv-entry:first-child {
+            padding-top: 0;
+        }
+
+        .cv-thumb {
+            width: 140px;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            border: 1px solid var(--rule);
+            background: var(--soft);
+        }
+
+        .cv-entry-content {
+            min-width: 0;
+        }
+
+        .cv-entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 2px;
+        }
+
+        .cv-entry-title {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .cv-entry-date {
+            color: var(--muted);
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+
+        .cv-entry-subtitle {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+
+        .cv-entry-subtitle a {
+            color: var(--muted);
+        }
+
+        .cv-entry-subtitle a:hover {
+            color: var(--accent);
+        }
+
+        .cv-entry-description {
+            margin: 6px 0 0;
+            padding-left: 16px;
+        }
+
+        .cv-entry-description li {
+            margin: 3px 0;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
         @media (max-width: 720px) {
             .page {
                 padding: 18px 18px 42px;
@@ -354,6 +453,24 @@
                 margin-top: 2px;
                 white-space: normal;
             }
+
+            .cv-entry {
+                grid-template-columns: 1fr;
+            }
+
+            .cv-thumb {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .cv-entry-header {
+                display: block;
+            }
+
+            .cv-entry-date {
+                display: block;
+                margin-top: 2px;
+            }
         }
     </style>
 </head>
@@ -363,15 +480,15 @@
         <header class="topbar">
             <a class="brand" href="index.html">Yuxing Qiu</a>
             <nav class="nav" aria-label="Primary navigation">
-                <a href="#about">about</a>
-                <a href="#education">education</a>
-                <a href="#publications">publications</a>
-                <a href="#experience">experience</a>
+                <a href="index.html">about</a>
+                <a href="index.html#publications">publications</a>
+                <a href="cv.html">cv</a>
                 <a href="about.html">old about</a>
             </nav>
         </header>
 
         <main>
+            <!-- About Section - Always visible -->
             <section class="intro" id="about">
                 <img class="portrait" src="images/author1.jpg" alt="Yuxing Qiu">
                 <div>
@@ -398,356 +515,329 @@
                 </div>
             </section>
 
-            <section id="education">
-                <h2>Education</h2>
-                <p class="section-note">
-                    I am now a Ph.D. candidate in Computer Science at University of California, Los Angeles.
-                    Before that I received M.S. and B.Eng. in Computer Science from Beihang University.
-                </p>
-                <div class="edu-grid">
-                    <article class="edu-item">
-                        <a href="http://www.ucla.edu/">
-                            <img class="edu-image" src="images/UCLA.jpg" alt="University of California, Los Angeles">
-                        </a>
-                        <span class="venue">UCLA</span>
-                        <h3><a href="https://www.cs.ucla.edu/">University of California, Los Angeles</a></h3>
-                        <p class="meta">PhD in Computer Science | Present</p>
-                    </article>
-                    <article class="edu-item">
-                        <a href="https://ev.buaa.edu.cn/">
-                            <img class="edu-image" src="images/beihang.jpg" alt="Beihang University">
-                        </a>
-                        <span class="venue">BUAA</span>
-                        <h3><a href="https://ev.buaa.edu.cn/">Beihang University</a></h3>
-                        <p class="meta">M.S. in Computer Science | <a href="http://vrlab.buaa.edu.cn/">BUAA-VR</a> | March 2018</p>
-                        <p class="meta">B.Eng. in Computer Science | June 2015</p>
-                    </article>
-                </div>
-            </section>
-
+            <!-- Publications Section - Always visible -->
             <section id="publications">
                 <h2>Publications</h2>
                 <div class="pub-list">
-                    <article class="publication">
-                        <a href="https://xpandora.github.io/PhysGaussian/">
-                            <img class="pub-thumb" src="publication/physgaussian2024/preview.jpg" alt="PhysGaussian preview">
-                        </a>
-                        <div>
-                            <span class="venue">CVPR 2024</span>
-                            <h3>PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics</h3>
-                            <p class="authors">Tianyi Xie*, Zeshun Zong*, <strong>Yuxing Qiu*</strong>, Xuan Li*, Yutao Feng, Yin Yang, Chenfanfu Jiang</p>
-                            <p class="meta">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024</p>
-                            <div class="links">
-                                <a href="https://xpandora.github.io/PhysGaussian/">WEB</a>
-                                <a href="https://arxiv.org/abs/2311.12198">ARXIV</a>
-                                <a href="https://github.com/XPandora/PhysGaussian">CODE</a>
+                        <article class="publication">
+                            <a href="https://xpandora.github.io/PhysGaussian/">
+                                <img class="pub-thumb" src="publication/physgaussian2024/preview.jpg" alt="PhysGaussian preview">
+                            </a>
+                            <div>
+                                <span class="venue">CVPR 2024</span>
+                                <h3>PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics</h3>
+                                <p class="authors">Tianyi Xie*, Zeshun Zong*, <strong>Yuxing Qiu*</strong>, Xuan Li*, Yutao Feng, Yin Yang, Chenfanfu Jiang</p>
+                                <p class="meta">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024</p>
+                                <div class="links">
+                                    <a href="https://xpandora.github.io/PhysGaussian/">WEB</a>
+                                    <a href="https://arxiv.org/abs/2311.12198">ARXIV</a>
+                                    <a href="https://github.com/XPandora/PhysGaussian">CODE</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://sites.google.com/view/tpa-net">
-                            <img class="pub-thumb" src="publication/tpanet2023/tpa_preview.gif" alt="TPA-Net preview">
-                        </a>
-                        <div>
-                            <span class="venue">arXiv 2022</span>
-                            <h3>TPA-Net: Generate A Dataset for Text to Physics-based Animation</h3>
-                            <p class="authors"><strong>Yuxing Qiu</strong>, Feng Gao, Minchen Li, Govind Thattai, Yin Yang, Chenfanfu Jiang</p>
-                            <p class="meta">Arxiv 2211.13887</p>
-                            <div class="links">
-                                <a href="https://arxiv.org/abs/2211.13887">PREPRINT</a>
-                                <a href="https://sites.google.com/view/tpa-net">WEB</a>
-                                <span>CODE Coming Soon</span>
+                        <article class="publication">
+                            <a href="https://sites.google.com/view/tpa-net">
+                                <img class="pub-thumb" src="publication/tpanet2023/tpa_preview.gif" alt="TPA-Net preview">
+                            </a>
+                            <div>
+                                <span class="venue">arXiv 2022</span>
+                                <h3>TPA-Net: Generate A Dataset for Text to Physics-based Animation</h3>
+                                <p class="authors"><strong>Yuxing Qiu</strong>, Feng Gao, Minchen Li, Govind Thattai, Yin Yang, Chenfanfu Jiang</p>
+                                <p class="meta">Arxiv 2211.13887</p>
+                                <div class="links">
+                                    <a href="https://arxiv.org/abs/2211.13887">PREPRINT</a>
+                                    <a href="https://sites.google.com/view/tpa-net">WEB</a>
+                                    <span>CODE Coming Soon</span>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://openreview.net/forum?id=G7M3f3Ditm">
-                            <img class="pub-thumb" src="publication/tpagen2024/preview.png" alt="TPA-Gen preview">
-                        </a>
-                        <div>
-                            <span class="venue">OpenReview 2024</span>
-                            <h3>TPA-Gen: A Multi-modal Data Generative Method for Text and Physics-based Animation</h3>
-                            <p class="authors"><strong>Yuxing Qiu</strong>, Feng Gao, Minchen Li, Yin Yang, Chenfanfu Jiang</p>
-                            <p class="meta">ICLR 2024 Conference Withdrawn Submission</p>
-                            <div class="links">
-                                <a href="https://openreview.net/forum?id=G7M3f3Ditm">OPENREVIEW</a>
+                        <article class="publication">
+                            <a href="https://openreview.net/forum?id=G7M3f3Ditm">
+                                <img class="pub-thumb" src="publication/tpagen2024/preview.png" alt="TPA-Gen preview">
+                            </a>
+                            <div>
+                                <span class="venue">OpenReview 2024</span>
+                                <h3>TPA-Gen: A Multi-modal Data Generative Method for Text and Physics-based Animation</h3>
+                                <p class="authors"><strong>Yuxing Qiu</strong>, Feng Gao, Minchen Li, Yin Yang, Chenfanfu Jiang</p>
+                                <p class="meta">ICLR 2024 Conference Withdrawn Submission</p>
+                                <div class="links">
+                                    <a href="https://openreview.net/forum?id=G7M3f3Ditm">OPENREVIEW</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://dl.acm.org/doi/10.1145/3570160">
-                            <img class="pub-thumb" src="publication/mpimpm2022/image.jpg" alt="A Sparse Distributed Gigascale Resolution Material Point Method">
-                        </a>
-                        <div>
-                            <span class="venue">ACM TOG 2022</span>
-                            <h3>A Sparse Distributed Gigascale Resolution Material Point Method</h3>
-                            <p class="authors"><strong>Yuxing Qiu</strong>, Samuel T. Reeve, Minchen Li, Yin Yang, Stuart R. Slattery, Chenfanfu Jiang</p>
-                            <p class="meta">ACM Transactions on Graphics 2022 (will present at SIGGRAPH2023)</p>
-                            <div class="links">
-                                <a href="https://dl.acm.org/doi/10.1145/3570160">PAPER</a>
-                                <span>CODE Coming Soon</span>
+                        <article class="publication">
+                            <a href="https://dl.acm.org/doi/10.1145/3570160">
+                                <img class="pub-thumb" src="publication/mpimpm2022/image.jpg" alt="A Sparse Distributed Gigascale Resolution Material Point Method">
+                            </a>
+                            <div>
+                                <span class="venue">ACM TOG 2022</span>
+                                <h3>A Sparse Distributed Gigascale Resolution Material Point Method</h3>
+                                <p class="authors"><strong>Yuxing Qiu</strong>, Samuel T. Reeve, Minchen Li, Yin Yang, Stuart R. Slattery, Chenfanfu Jiang</p>
+                                <p class="meta">ACM Transactions on Graphics 2022 (will present at SIGGRAPH2023)</p>
+                                <div class="links">
+                                    <a href="https://dl.acm.org/doi/10.1145/3570160">PAPER</a>
+                                    <span>CODE Coming Soon</span>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/">
-                            <img class="pub-thumb" src="publication/volhomo2024/preview.jpg" alt="Volumetric Homogenization preview">
-                        </a>
-                        <div>
-                            <span class="venue">SIGGRAPH Asia 2024</span>
-                            <h3>Volumetric Homogenization for Knitwear Simulation</h3>
-                            <p class="authors">Chun Yuan*, Haoyang Shi*, Lei Lan, <strong>Yuxing Qiu</strong>, Cem Yuksel, Huamin Wang, Chenfanfu Jiang, Kui Wu, Yin Yang</p>
-                            <p class="meta">ACM Transactions on Graphics, 43(6), Article 207, 2024</p>
-                            <div class="links">
-                                <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/">WEB</a>
-                                <a href="https://doi.org/10.1145/3687911">DOI</a>
-                                <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/volumetric_homogenization-siggraphasia2024.pdf">PDF</a>
+                        <article class="publication">
+                            <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/">
+                                <img class="pub-thumb" src="publication/volhomo2024/preview.jpg" alt="Volumetric Homogenization preview">
+                            </a>
+                            <div>
+                                <span class="venue">SIGGRAPH Asia 2024</span>
+                                <h3>Volumetric Homogenization for Knitwear Simulation</h3>
+                                <p class="authors">Chun Yuan*, Haoyang Shi*, Lei Lan, <strong>Yuxing Qiu</strong>, Cem Yuksel, Huamin Wang, Chenfanfu Jiang, Kui Wu, Yin Yang</p>
+                                <p class="meta">ACM Transactions on Graphics, 43(6), Article 207, 2024</p>
+                                <div class="links">
+                                    <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/">WEB</a>
+                                    <a href="https://doi.org/10.1145/3687911">DOI</a>
+                                    <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/volumetric_homogenization-siggraphasia2024.pdf">PDF</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://sites.google.com/view/siggraph2020-multigpu">
-                            <img class="pub-thumb" src="publication/mpmgpu2020siggraph/image.jpg" alt="A Massively Parallel and Scalable Multi-GPU Material Point Method">
-                        </a>
-                        <div>
-                            <span class="venue">SIGGRAPH 2020</span>
-                            <h3>A Massively Parallel and Scalable Multi-GPU Material Point Method</h3>
-                            <p class="authors">
-                                Xinlei Wang*, <strong>Yuxing Qiu*(equal contributions)</strong>, Stuart R. Slattery,
-                                Yu Fang, Minchen Li, Song-Chun Zhu, Yixin Zhu, Min Tang, Dinesh Manocha,
-                                Chenfanfu Jiang
-                            </p>
-                            <p class="meta">ACM Transactions on Graphics (SIGGRAPH), 2020</p>
-                            <div class="links">
-                                <a href="https://sites.google.com/view/siggraph2020-multigpu">WEB</a>
-                                <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/paper.pdf">PDF</a>
-                                <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/supp.pdf">SUPP</a>
-                                <a href="https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Fpenn-graphics-research%2Fclaymore&sa=D&sntz=1&usg=AFQjCNFM5CzY3s88CcldJbBLoyMHA68Olw">CODE</a>
+                        <article class="publication">
+                            <a href="https://sites.google.com/view/siggraph2020-multigpu">
+                                <img class="pub-thumb" src="publication/mpmgpu2020siggraph/image.jpg" alt="A Massively Parallel and Scalable Multi-GPU Material Point Method">
+                            </a>
+                            <div>
+                                <span class="venue">SIGGRAPH 2020</span>
+                                <h3>A Massively Parallel and Scalable Multi-GPU Material Point Method</h3>
+                                <p class="authors">
+                                    Xinlei Wang*, <strong>Yuxing Qiu*(equal contributions)</strong>, Stuart R. Slattery,
+                                    Yu Fang, Minchen Li, Song-Chun Zhu, Yixin Zhu, Min Tang, Dinesh Manocha,
+                                    Chenfanfu Jiang
+                                </p>
+                                <p class="meta">ACM Transactions on Graphics (SIGGRAPH), 2020</p>
+                                <div class="links">
+                                    <a href="https://sites.google.com/view/siggraph2020-multigpu">WEB</a>
+                                    <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/paper.pdf">PDF</a>
+                                    <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/supp.pdf">SUPP</a>
+                                    <a href="https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Fpenn-graphics-research%2Fclaymore&sa=D&sntz=1&usg=AFQjCNFM5CzY3s88CcldJbBLoyMHA68Olw">CODE</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://joss.theoj.org/papers/10.21105/joss.04115">
-                            <img class="pub-thumb" src="publication/cabana2022/preview_firstpage.png" alt="Cabana preview">
-                        </a>
-                        <div>
-                            <span class="venue">JOSS 2022</span>
-                            <h3>Cabana: A Performance Portable Library for Particle-Based Simulations</h3>
-                            <p class="authors">Stuart Slattery, Samuel Temple Reeve, Christoph Junghans, Damien Lebrun-Grandié, Robert Bird, Guangye Chen, Shane Fogerty, <strong>Yuxing Qiu</strong>, and 8 more authors</p>
-                            <p class="meta">Journal of Open Source Software, 7(72), 4115, 2022</p>
-                            <div class="links">
-                                <a href="https://joss.theoj.org/papers/10.21105/joss.04115">PAPER</a>
-                                <a href="https://doi.org/10.21105/joss.04115">DOI</a>
+                        <article class="publication">
+                            <a href="https://joss.theoj.org/papers/10.21105/joss.04115">
+                                <img class="pub-thumb" src="publication/cabana2022/preview_firstpage.png" alt="Cabana preview">
+                            </a>
+                            <div>
+                                <span class="venue">JOSS 2022</span>
+                                <h3>Cabana: A Performance Portable Library for Particle-Based Simulations</h3>
+                                <p class="authors">Stuart Slattery, Samuel Temple Reeve, Christoph Junghans, Damien Lebrun-Grandié, Robert Bird, Guangye Chen, Shane Fogerty, <strong>Yuxing Qiu</strong>, and 8 more authors</p>
+                                <p class="meta">Journal of Open Source Software, 7(72), 4115, 2022</p>
+                                <div class="links">
+                                    <a href="https://joss.theoj.org/papers/10.21105/joss.04115">PAPER</a>
+                                    <a href="https://doi.org/10.21105/joss.04115">DOI</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://xuxie1031.github.io/projects/VRGym/VRGymProj.html">
-                            <img class="pub-thumb" src="publication/vrgym2019/system.png" alt="VRGym: A Virtual Testbed for Physical and Interactive AI">
-                        </a>
-                        <div>
-                            <span class="venue">ACM TURC 2019</span>
-                            <h3>VRGym: A Virtual Testbed for Physical and Interactive AI</h3>
-                            <p class="authors">Xu Xie, Hangxin Liu, Zhenliang Zhang, <strong>Yuxing Qiu</strong>, Feng Gao, Siyuan Qi, Yixin Zhu, Song-Chun Zhu</p>
-                            <p class="meta">ACM Turing Celebration Conference (ACM TURC), 2019</p>
-                            <div class="links">
-                                <a href="https://xuxie1031.github.io/projects/VRGym/VRGymProj.html">WEB</a>
-                                <a href="https://yuxingqiu.github.io/publication/vrgym2019/paper.pdf">PDF</a>
-                                <a href="https://yuxingqiu.github.io/publication/vrgym2019/supp.pdf">SUPP</a>
+                        <article class="publication">
+                            <a href="https://xuxie1031.github.io/projects/VRGym/VRGymProj.html">
+                                <img class="pub-thumb" src="publication/vrgym2019/system.png" alt="VRGym: A Virtual Testbed for Physical and Interactive AI">
+                            </a>
+                            <div>
+                                <span class="venue">ACM TURC 2019</span>
+                                <h3>VRGym: A Virtual Testbed for Physical and Interactive AI</h3>
+                                <p class="authors">Xu Xie, Hangxin Liu, Zhenliang Zhang, <strong>Yuxing Qiu</strong>, Feng Gao, Siyuan Qi, Yixin Zhu, Song-Chun Zhu</p>
+                                <p class="meta">ACM Turing Celebration Conference (ACM TURC), 2019</p>
+                                <div class="links">
+                                    <a href="https://xuxie1031.github.io/projects/VRGym/VRGymProj.html">WEB</a>
+                                    <a href="https://yuxingqiu.github.io/publication/vrgym2019/paper.pdf">PDF</a>
+                                    <a href="https://yuxingqiu.github.io/publication/vrgym2019/supp.pdf">SUPP</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://kuiwuchn.github.io/rtstitch.html">
-                            <img class="pub-thumb" src="publication/rtknit2025/preview.jpg" alt="Real-Time Knit preview">
-                        </a>
-                        <div>
-                            <span class="venue">SIGGRAPH 2025</span>
-                            <h3>Real-Time Knit Deformation and Rendering</h3>
-                            <p class="authors">Tao Huang*, Haoyang Shi*, Mengdi Wang*, <strong>Yuxing Qiu</strong>, Yin Yang, Kui Wu</p>
-                            <p class="meta">ACM Transactions on Graphics, 44(4), 2025</p>
-                            <div class="links">
-                                <a href="https://kuiwuchn.github.io/rtstitch.html">WEB</a>
-                                <a href="https://doi.org/10.1145/3731184">DOI</a>
+                        <article class="publication">
+                            <a href="https://kuiwuchn.github.io/rtstitch.html">
+                                <img class="pub-thumb" src="publication/rtknit2025/preview.jpg" alt="Real-Time Knit preview">
+                            </a>
+                            <div>
+                                <span class="venue">SIGGRAPH 2025</span>
+                                <h3>Real-Time Knit Deformation and Rendering</h3>
+                                <p class="authors">Tao Huang*, Haoyang Shi*, Mengdi Wang*, <strong>Yuxing Qiu</strong>, Yin Yang, Kui Wu</p>
+                                <p class="meta">ACM Transactions on Graphics, 44(4), 2025</p>
+                                <div class="links">
+                                    <a href="https://kuiwuchn.github.io/rtstitch.html">WEB</a>
+                                    <a href="https://doi.org/10.1145/3731184">DOI</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cav.1741">
-                            <img class="pub-thumb" src="images/pub_detailEnhance.jpg" alt="Novel Fluid Detail Enhancement">
-                        </a>
-                        <div>
-                            <span class="venue">CAVW 2016</span>
-                            <h3>Novel Fluid Detail Enhancement based on Multi-Layer Depth Regression Analysis and FLIP Fluid Simulation</h3>
-                            <p class="authors"><strong>Yuxing Qiu</strong>, Lipeng Yang, Shuai Li, Qing Xia, Hong Qin, and Aimin Hao</p>
-                            <p class="meta">Computer Animation and Virtual Worlds, 2016, doi:10.1002/cav.1741</p>
-                            <div class="links">
-                                <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cav.1741">WEB</a>
-                                <a href="https://onlinelibrary.wiley.com/doi/epdf/10.1002/cav.1741">PDF</a>
+                        <article class="publication">
+                            <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cav.1741">
+                                <img class="pub-thumb" src="images/pub_detailEnhance.jpg" alt="Novel Fluid Detail Enhancement">
+                            </a>
+                            <div>
+                                <span class="venue">CAVW 2016</span>
+                                <h3>Novel Fluid Detail Enhancement based on Multi-Layer Depth Regression Analysis and FLIP Fluid Simulation</h3>
+                                <p class="authors"><strong>Yuxing Qiu</strong>, Lipeng Yang, Shuai Li, Qing Xia, Hong Qin, and Aimin Hao</p>
+                                <p class="meta">Computer Animation and Virtual Worlds, 2016, doi:10.1002/cav.1741</p>
+                                <div class="links">
+                                    <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cav.1741">WEB</a>
+                                    <a href="https://onlinelibrary.wiley.com/doi/epdf/10.1002/cav.1741">PDF</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="http://gb.oversea.cnki.net/KCMS/detail/detail.aspx?filename=CN110335275A&dbcode=SCPD">
-                            <img class="pub-thumb" src="images/render_1.jpg" alt="Spatiotemporal Vectorization of Fluid Surface">
-                        </a>
-                        <div>
-                            <span class="venue">Chinese Patent 2019</span>
-                            <h3>Spatiotemporal Vectorization of Fluid Surface based on Trivariate Biharmonic B-splines</h3>
-                            <p class="authors">Shuai Li, Yang Gao, <strong>Yuxing Qiu</strong>, and Y. Yang</p>
-                            <p class="meta">Chinese patent: CN110335275A, 2019</p>
-                            <p class="meta">Master thesis; Mentor: S. Li; Equally uninvolved: Y. Gao and Y. Yang</p>
-                            <div class="links">
-                                <a href="http://gb.oversea.cnki.net/KCMS/detail/detail.aspx?filename=CN110335275A&dbcode=SCPD">LINK</a>
+                        <article class="publication">
+                            <a href="http://gb.oversea.cnki.net/KCMS/detail/detail.aspx?filename=CN110335275A&dbcode=SCPD">
+                                <img class="pub-thumb" src="images/render_1.jpg" alt="Spatiotemporal Vectorization of Fluid Surface">
+                            </a>
+                            <div>
+                                <span class="venue">Chinese Patent 2019</span>
+                                <h3>Spatiotemporal Vectorization of Fluid Surface based on Trivariate Biharmonic B-splines</h3>
+                                <p class="authors">Shuai Li, Yang Gao, <strong>Yuxing Qiu</strong>, and Y. Yang</p>
+                                <p class="meta">Chinese patent: CN110335275A, 2019</p>
+                                <p class="meta">Master thesis; Mentor: S. Li; Equally uninvolved: Y. Gao and Y. Yang</p>
+                                <div class="links">
+                                    <a href="http://gb.oversea.cnki.net/KCMS/detail/detail.aspx?filename=CN110335275A&dbcode=SCPD">LINK</a>
+                                </div>
                             </div>
-                        </div>
-                    </article>
+                        </article>
 
-                    <article class="publication">
-                        <a href="http://xueshu.baidu.com/s?wd=paperuri%3A%280be4191d36d38186ca67d0468091f7e8%29&filter=sc_long_sign&tn=SE_xueshusource_2kduw22v&sc_vurl=http%3A%2F%2Fd.g.wanfangdata.com.cn%2FPatent_CN201510751673.5.aspx&ie=utf-8&sc_us=13365563984825486147">
-                            <img class="pub-thumb" src="images/randomForest1.jpg" alt="A Chest X-ray Rib Detection Method">
-                        </a>
-                        <div>
-                            <span class="venue">Chinese Patent 2016</span>
-                            <h3>A Chest X-ray Rib Detection Method based on Random Forest Regression</h3>
-                            <p class="authors">Shuai Li, <strong>Yuxing Qiu</strong>, Aimin Hao, Hong Qin, and Qinping Zhao</p>
-                            <p class="meta">Chinese patent: CN105389589A[P], 2016</p>
-                            <p class="meta">Mentor: S. Li, A. Hao, Q. Hong, and Q. Zhao</p>
-                            <div class="links">
-                                <a href="http://xueshu.baidu.com/s?wd=paperuri%3A%280be4191d36d38186ca67d0468091f7e8%29&filter=sc_long_sign&tn=SE_xueshusource_2kduw22v&sc_vurl=http%3A%2F%2Fd.g.wanfangdata.com.cn%2FPatent_CN201510751673.5.aspx&ie=utf-8&sc_us=13365563984825486147">LINK</a>
+                        <article class="publication">
+                            <a href="http://xueshu.baidu.com/s?wd=paperuri%3A%280be4191d36d38186ca67d0468091f7e8%29&filter=sc_long_sign&tn=SE_xueshusource_2kduw22v&sc_vurl=http%3A%2F%2Fd.g.wanfangdata.com.cn%2FPatent_CN201510751673.5.aspx&ie=utf-8&sc_us=13365563984825486147">
+                                <img class="pub-thumb" src="images/randomForest1.jpg" alt="A Chest X-ray Rib Detection Method">
+                            </a>
+                            <div>
+                                <span class="venue">Chinese Patent 2016</span>
+                                <h3>A Chest X-ray Rib Detection Method based on Random Forest Regression</h3>
+                                <p class="authors">Shuai Li, <strong>Yuxing Qiu</strong>, Aimin Hao, Hong Qin, and Qinping Zhao</p>
+                                <p class="meta">Chinese patent: CN105389589A[P], 2016</p>
+                                <p class="meta">Mentor: S. Li, A. Hao, Q. Hong, and Q. Zhao</p>
+                                <div class="links">
+                                    <a href="http://xueshu.baidu.com/s?wd=paperuri%3A%280be4191d36d38186ca67d0468091f7e8%29&filter=sc_long_sign&tn=SE_xueshusource_2kduw22v&sc_vurl=http%3A%2F%2Fd.g.wanfangdata.com.cn%2FPatent_CN201510751673.5.aspx&ie=utf-8&sc_us=13365563984825486147">LINK</a>
+                                </div>
                             </div>
+                        </article>
+                    </div>
+                </section>
+
+            <!-- CV Tab -->
+            <div id="tab-cv" class="tab-content">
+                <!-- Education Section -->
+                <div class="cv-section">
+                    <div class="cv-category">Education</div>
+                    
+                    <div class="cv-entry">
+                        <img class="cv-thumb" src="images/UCLA.jpg" alt="UCLA">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">University of California, Los Angeles</span>
+                                <span class="cv-entry-date">Present</span>
+                            </div>
+                            <p class="cv-entry-subtitle">PhD in Computer Science</p>
                         </div>
-                    </article>
+                    </div>
+
+                    <div class="cv-entry">
+                        <img class="cv-thumb" src="images/beihang.jpg" alt="Beihang University">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">Beihang University</span>
+                                <span class="cv-entry-date">2018</span>
+                            </div>
+                            <p class="cv-entry-subtitle">M.S. in Computer Science</p>
+                        </div>
+                    </div>
+
+                    <div class="cv-entry">
+                        <img class="cv-thumb" src="images/beihang.jpg" alt="Beihang University">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">Beihang University</span>
+                                <span class="cv-entry-date">2015</span>
+                            </div>
+                            <p class="cv-entry-subtitle">B.Eng. in Computer Science</p>
+                        </div>
+                    </div>
                 </div>
-            </section>
 
-            <section id="experience">
-                <h2>Experience</h2>
-                <div class="experience-list">
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Graduate Student Researcher</h3>
-                            <span class="date">Sep 2021 - Present</span>
+                <!-- Experience Section -->
+                <div class="cv-section">
+                    <div class="cv-category">Experience</div>
+                    
+                    <div class="cv-entry">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">Graduate Student Researcher</span>
+                                <span class="cv-entry-date">Sep 2021 - Present</span>
+                            </div>
+                            <p class="cv-entry-subtitle"><a href="http://www.ucla.edu/">University of California, Los Angeles</a></p>
+                            <ul class="cv-entry-description">
+                                <li>Research Interest: Physics-based Simulation for Computer Graphics</li>
+                                <li>Adviser: Prof. Demetri Terzopoulos and Prof. Chenfanfu Jiang</li>
+                                <li>Focus Areas: Physics-based simulation; High performance computing</li>
+                            </ul>
                         </div>
-                        <p class="meta"><a href="http://www.ucla.edu/">University of California, Los Angeles</a></p>
-                        <ul>
-                            <li>Research Interest: Physics-based Simulation for Computer Graphics</li>
-                            <li>Adviser: Prof. Demetri Terzopoulos and Prof. Chenfanfu Jiang</li>
-                            <li>Focus Areas: Physics-based simulation; High performance computing</li>
-                        </ul>
-                    </article>
+                    </div>
 
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Research Intern</h3>
-                            <span class="date">Jun 2021 - Sep 2021</span>
+                    <div class="cv-entry">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">Research Intern</span>
+                                <span class="cv-entry-date">Jun 2021 - Sep 2021</span>
+                            </div>
+                            <p class="cv-entry-subtitle"><a href="https://research.adobe.com/">Adobe Research</a></p>
+                            <ul class="cv-entry-description">
+                                <li>Project: Fast Fluid Sculpting</li>
+                                <li>Mentor: Jui-Hsien Wang, Danny Kaufman, Jérémie Dumas, Timothy Langlois</li>
+                            </ul>
                         </div>
-                        <p class="meta"><a href="https://research.adobe.com/">Adobe Research</a></p>
-                        <ul>
-                            <li>Project: Fast Fluid Sculpting</li>
-                            <li>Mentor: Jui-Hsien Wang, Danny Kaufman, Jérémie Dumas, Timothy Langlois</li>
-                        </ul>
-                    </article>
+                    </div>
 
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Graduate Student Researcher</h3>
-                            <span class="date">Sep 2018 - Jun 2021</span>
+                    <div class="cv-entry">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">Graduate Student Researcher</span>
+                                <span class="cv-entry-date">Sep 2018 - Jun 2021</span>
+                            </div>
+                            <p class="cv-entry-subtitle"><a href="http://vcla.stat.ucla.edu/">VCLA</a> at <a href="http://www.ucla.edu/">UCLA</a></p>
+                            <ul class="cv-entry-description">
+                                <li>Research Interest: Physics-based HPC-oriented Simulation</li>
+                                <li>Adviser: Prof. Song-Chun Zhu</li>
+                            </ul>
                         </div>
-                        <p class="meta">
-                            <a href="http://vcla.stat.ucla.edu/">Center of Vision, Cognition, Learning, and Autonomy</a>
-                            at <a href="http://www.ucla.edu/">University of California, Los Angeles</a>
-                        </p>
-                        <ul>
-                            <li>Research Interest: Physics-based Simulation for Computer Graphics and Cognitive Science</li>
-                            <li>Adviser: Prof. Song-Chun Zhu</li>
-                            <li>Focus Areas: Physics-based HPC-oriented Simulation, Simulation in VR, Cognitive Mechanism for Mental Simulation</li>
-                        </ul>
-                    </article>
+                    </div>
 
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Visiting Researcher</h3>
-                            <span class="date">Jul 2019 - Feb 2020</span>
+                    <div class="cv-entry">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">Visiting Researcher</span>
+                                <span class="cv-entry-date">Jul 2019 - Feb 2020</span>
+                            </div>
+                            <p class="cv-entry-subtitle"><a href="http://cg.cis.upenn.edu/">SIG Center</a> at <a href="https://www.upenn.edu/">University of Pennsylvania</a></p>
+                            <ul class="cv-entry-description">
+                                <li>Material Point Method, Multi-GPU Simulation</li>
+                                <li>Adviser: Prof. Chenfanfu Jiang</li>
+                            </ul>
                         </div>
-                        <p class="meta">
-                            <a href="http://cg.cis.upenn.edu/">SIG Center of Computer Graphics</a>
-                            at <a href="https://www.upenn.edu/">University of Pennsylvania</a>
-                        </p>
-                        <ul>
-                            <li>Research Interest: Physics-based Simulation for Graphicse</li>
-                            <li>Adviser: Prof. Chenfanfu Jiang</li>
-                            <li>Focus Areas: Material Point Method, HPC-oriented Multi-GPU based Multi-physics Simulation (Elasticity and Plasticity)</li>
-                        </ul>
-                    </article>
+                    </div>
 
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Graduate Student Researcher</h3>
-                            <span class="date">Jul 2018 - Aug 2018</span>
+                    <div class="cv-entry">
+                        <div class="cv-entry-content">
+                            <div class="cv-entry-header">
+                                <span class="cv-entry-title">Graduate Student Researcher</span>
+                                <span class="cv-entry-date">Jun 2014 - Apr 2018</span>
+                            </div>
+                            <p class="cv-entry-subtitle">State Key Lab of VR at <a href="https://ev.buaa.edu.cn/">Beihang University</a></p>
+                            <ul class="cv-entry-description">
+                                <li>3D Reconstruction of Fluid Scene and Spatiotemporal Vectorization</li>
+                                <li>FLIP Fluid Detail Enhancement</li>
+                                <li>Chest X-ray Rib Detection based on Random Forest Regression</li>
+                            </ul>
                         </div>
-                        <p class="meta">Media Computing and Intelligent Systems Lab at BIT, Beijing, China</p>
-                        <ul>
-                            <li>Cognitive analysis of containers</li>
-                            <li>Liquid transfer by Unreal+Flex</li>
-                        </ul>
-                    </article>
-
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Graduate Student Researcher</h3>
-                            <span class="date">Jun 2014 - Apr 2018</span>
-                        </div>
-                        <p class="meta">State Key Lab of VR at Beihang University, Beijing, China</p>
-                        <ul>
-                            <li>Project 1: 3D Reconstruction of Fluid Scene Driven by Fluid Video and Spatiotemporal Vectorization of Fluid Surface</li>
-                            <li>Project 2: FLIP Fluid Detail Enhancement</li>
-                            <li>Project 3: A Chest X-ray Rib Detecting Method based on Random Forest Regression</li>
-                            <li>Project 4: Computer vision project (generation of cylindrical panorama; image alignment and edge detection)</li>
-                        </ul>
-                    </article>
-
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Algorithm Engineer Intern</h3>
-                            <span class="date">May 2017 - Jun 2017</span>
-                        </div>
-                        <p class="meta">DiDi Chuxing (Chinese Uber), Beijing, China</p>
-                        <ul>
-                            <li>Researched and implemented Autopilot algorithms</li>
-                            <li>Improved code quality of Simultaneous Localization and Mapping (SLAM) in Voyager team</li>
-                        </ul>
-                    </article>
-
-                    <article class="experience-item">
-                        <div class="experience-head">
-                            <h3>Teaching Assistant</h3>
-                            <span class="date">Sep 2020 - Present; Sep 2015 - Feb 2016</span>
-                        </div>
-                        <p class="meta">University of California, Los Angeles, United States</p>
-                        <ul>
-                            <li>Fall2020-CS181: <a href="https://hackmd.io/@raghum/introtcs">Introduction to Theoretical Computer Science</a></li>
-                            <li>Winter2021-CS97: <a href="https://web.cs.ucla.edu/classes/winter21/cs97-1/index.html">Software Construction</a></li>
-                            <li>Spring2021-CS35L: <a href="https://web.cs.ucla.edu/classes/spring21/cs35L/index.html">Software Construction</a></li>
-                            <li>Fall2021-CS35L: <a href="https://web.cs.ucla.edu/classes/fall21/cs35L/index.html">Software Construction</a></li>
-                        </ul>
-                        <p class="meta">Beihang University, Beijing, China</p>
-                        <ul>
-                            <li>Data Structure</li>
-                        </ul>
-                    </article>
-                </div>
-            </section>
+                    </div>
+            </div>
         </main>
 
         <footer>

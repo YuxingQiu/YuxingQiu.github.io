@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CV - Yuxing Qiu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #fbfaf7;
+            --text: #24211f;
+            --muted: #6c6660;
+            --rule: #dfd8cf;
+            --accent: #9f1d20;
+            --accent-dark: #721417;
+            --soft: #f3efe8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.62;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--accent-dark);
+            text-decoration: underline;
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 26px 26px 58px;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            padding: 12px 0 13px;
+            background: rgba(251, 250, 247, 0.96);
+            border-bottom: 1px solid var(--rule);
+            backdrop-filter: blur(8px);
+        }
+
+        .brand {
+            color: var(--text);
+            font-weight: 700;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            font-size: 0.95rem;
+        }
+
+        .nav a {
+            color: var(--text);
+        }
+
+        .nav a:hover,
+        .nav a:focus {
+            color: var(--accent);
+        }
+
+        .nav a.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        main {
+            padding-top: 34px;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        h3 {
+            font-size: 1.1rem;
+        }
+
+        .cv-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .cv-section {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .cv-section:last-child {
+            border-bottom: 0;
+        }
+
+        .cv-card {
+            background: var(--soft);
+            border-radius: 8px;
+            padding: 20px 24px;
+        }
+
+        .cv-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .cv-entry {
+            display: grid;
+            grid-template-columns: 140px 1fr;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .cv-entry:last-child {
+            border-bottom: none;
+        }
+
+        .date-column {
+            text-align: right;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .location {
+            margin: 6px 0 0;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .location i {
+            margin-right: 4px;
+        }
+
+        .entry-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .entry-subtitle {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin: 0 0 6px;
+        }
+
+        .entry-details {
+            margin: 6px 0 0;
+            padding-left: 18px;
+            font-size: 0.9rem;
+        }
+
+        .entry-details li {
+            margin: 4px 0;
+            color: var(--text);
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--rule);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 18px 18px 42px;
+            }
+
+            .topbar {
+                position: static;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .nav {
+                justify-content: flex-start;
+                gap: 12px;
+            }
+
+            .cv-entry {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .date-column {
+                text-align: left;
+            }
+
+            .date-badge {
+                font-size: 0.65rem;
+            }
+
+            .location {
+                font-size: 0.72rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="index.html">Yuxing Qiu</a>
+            <nav class="nav" aria-label="Primary navigation">
+                <a href="index.html">about</a>
+                <a href="index.html#publications">publications</a>
+                <a href="cv.html" class="active">cv</a>
+                <a href="about.html">old about</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="cv-container">
+                <!-- Education Section -->
+                <div class="cv-section">
+                    <div class="cv-card">
+                        <h2 class="cv-card-title">Education</h2>
+                        
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">2018 - Present</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Ph.D. in Computer Science</h3>
+                                <p class="entry-subtitle">University of California, Los Angeles (UCLA)</p>
+                                <ul class="entry-details">
+                                    <li>Advisor: Prof. Demetri Terzopoulos and Prof. Chenfanfu Jiang</li>
+                                    <li>Research: Physics-based Simulation, High Performance Computing</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">2015 - 2018</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> China</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">M.S. in Computer Science</h3>
+                                <p class="entry-subtitle">Beihang University</p>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">2011 - 2015</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> China</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">B.Eng. in Computer Science</h3>
+                                <p class="entry-subtitle">Beihang University</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Section -->
+                <div class="cv-section">
+                    <div class="cv-card">
+                        <h2 class="cv-card-title">Experience</h2>
+                        
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Sep 2021 - Present</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Graduate Student Researcher</h3>
+                                <p class="entry-subtitle"><a href="http://www.ucla.edu/">University of California, Los Angeles</a></p>
+                                <ul class="entry-details">
+                                    <li>Research Interest: Physics-based Simulation for Computer Graphics</li>
+                                    <li>Adviser: Prof. Demetri Terzopoulos and Prof. Chenfanfu Jiang</li>
+                                    <li>Focus Areas: Physics-based simulation; High performance computing</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Jun 2021 - Sep 2021</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Research Intern</h3>
+                                <p class="entry-subtitle"><a href="https://research.adobe.com/">Adobe Research</a></p>
+                                <ul class="entry-details">
+                                    <li>Project: Fast Fluid Sculpting</li>
+                                    <li>Mentor: Jui-Hsien Wang, Danny Kaufman, Jérémie Dumas, Timothy Langlois</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Sep 2018 - Jun 2021</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Graduate Student Researcher</h3>
+                                <p class="entry-subtitle"><a href="http://vcla.stat.ucla.edu/">VCLA</a> at <a href="http://www.ucla.edu/">UCLA</a></p>
+                                <ul class="entry-details">
+                                    <li>Research Interest: Physics-based HPC-oriented Simulation</li>
+                                    <li>Adviser: Prof. Song-Chun Zhu</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Jul 2019 - Feb 2020</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Visiting Researcher</h3>
+                                <p class="entry-subtitle"><a href="http://cg.cis.upenn.edu/">SIG Center</a> at <a href="https://www.upenn.edu/">University of Pennsylvania</a></p>
+                                <ul class="entry-details">
+                                    <li>Research Interest: Physics-based Simulation for Computer Graphics</li>
+                                    <li>Adviser: Prof. Chenfanfu Jiang</li>
+                                    <li>Focus Areas: Material Point Method, Multi-GPU Simulation</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Jul 2018 - Aug 2018</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> China</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Graduate Student Researcher</h3>
+                                <p class="entry-subtitle">Media Computing and Intelligent Systems Lab at BIT, Beijing, China</p>
+                                <ul class="entry-details">
+                                    <li>Cognitive analysis of containers</li>
+                                    <li>Liquid transfer by Unreal+Flex</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Jun 2014 - Apr 2018</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> China</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Graduate Student Researcher</h3>
+                                <p class="entry-subtitle">State Key Lab of VR at <a href="https://ev.buaa.edu.cn/">Beihang University</a></p>
+                                <ul class="entry-details">
+                                    <li>3D Reconstruction of Fluid Scene and Spatiotemporal Vectorization</li>
+                                    <li>FLIP Fluid Detail Enhancement</li>
+                                    <li>Chest X-ray Rib Detection based on Random Forest Regression</li>
+                                    <li>Computer vision project (generation of cylindrical panorama; image alignment and edge detection)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">May 2017 - Jun 2017</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> China</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Algorithm Engineer Intern</h3>
+                                <p class="entry-subtitle">DiDi Chuxing (Chinese Uber), Beijing, China</p>
+                                <ul class="entry-details">
+                                    <li>Researched and implemented Autopilot algorithms</li>
+                                    <li>Improved code quality of Simultaneous Localization and Mapping (SLAM) in Voyager team</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Sep 2020 - Present</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Teaching Assistant</h3>
+                                <p class="entry-subtitle">University of California, Los Angeles</p>
+                                <ul class="entry-details">
+                                    <li>Fall2020-CS181: Introduction to Theoretical Computer Science</li>
+                                    <li>Winter2021-CS97: Software Construction</li>
+                                    <li>Spring2021-CS35L: Software Construction</li>
+                                    <li>Fall2021-CS35L: Software Construction</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Sep 2015 - Feb 2016</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> China</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Teaching Assistant</h3>
+                                <p class="entry-subtitle">Beihang University, Beijing, China</p>
+                                <ul class="entry-details">
+                                    <li>Data Structure</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>All rights reserved | Design customized by Yuxing Qiu.</p>
+            <p>Previous homepage preserved at <a href="index_1.html">index_1.html</a>.</p>
+        </footer>
+    </div>
+</body>
+
+</html>

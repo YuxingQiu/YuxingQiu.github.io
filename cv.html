@@ -291,6 +291,12 @@
             font-size: 1rem;
         }
 
+        .basics-summary {
+            margin: 0;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
         .basics-contact {
             margin-top: 12px;
             display: flex;
@@ -485,7 +491,7 @@
                             <img class="basics-portrait" src="images/author1.jpg" alt="Yuxing Qiu">
                             <div class="basics-info">
                                 <h1>Yuxing Qiu</h1>
-                                <p class="basics-label">Ph.D. in Computer Science</p>
+                                <p class="basics-label">Senior Researcher at Tencent America LightSpeed Studios</p>
                                 <div class="basics-contact">
                                     <span class="basics-contact-item">
                                         <i class="fas fa-envelope"></i>
@@ -498,11 +504,12 @@
                                 </div>
                             </div>
                         </div>
+                        <p class="basics-summary">Ph.D. in Computer Science from UCLA. Current work focuses on game rendering and simulation support, with explorations in world models and generative dynamics.</p>
                     </div>
                 </div>
 
                 <!-- Work Section -->
-                <div class="cv-section">
+                <div class="cv-section" id="work">
                     <div class="cv-card">
                         <h2 class="cv-card-title">Work</h2>
                         
@@ -513,11 +520,71 @@
                             </div>
                             <div class="content-column">
                                 <h3 class="entry-title">Senior Researcher</h3>
-                                <p class="entry-subtitle">Tencent America Lightspeed Studios</p>
+                                <p class="entry-subtitle">Tencent America LightSpeed Studios</p>
                                 <ul class="entry-details">
-                                    <li>Unreal game simulation and render support</li>
-                                    <li>Editor tool development</li>
-                                    <li>Niagara solver development</li>
+                                    <li>Game rendering and simulation support</li>
+                                    <li>World model and generative dynamics exploration</li>
+                                    <li>Physics-based simulation and tool development</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Jun 2023 - Sep 2023</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Research and Development Intern</h3>
+                                <p class="entry-subtitle">LightSpeed Studios</p>
+                                <ul class="entry-details">
+                                    <li>Hair and Material Point Method Simulation in <strong>Unreal Engine 5</strong> (w. <strong>Niagara</strong> System)</li>
+                                    <li>Yarn-level Relaxation with Qt-based Interactive Editor</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Jun 2022 - Sep 2022</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Visiting Scholar</h3>
+                                <p class="entry-subtitle"><a href="https://www.ornl.gov/">Oak Ridge National Lab</a></p>
+                                <ul class="entry-details">
+                                    <li>Large-scale Simulation, <strong>Distributed Data-structures</strong></li>
+                                    <li><strong>Load Balancing Algorithm</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">Jun 2021 - Sep 2021</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Research Intern</h3>
+                                <p class="entry-subtitle"><a href="https://research.adobe.com/">Adobe Research</a></p>
+                                <ul class="entry-details">
+                                    <li>Project: Fast Fluid Sculpting</li>
+                                    <li>Mentor: Jui-Hsien Wang, Danny Kaufman, Jérémie Dumas, Timothy Langlois</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="cv-entry">
+                            <div class="date-column">
+                                <span class="date-badge">May 2017 - Jun 2017</span>
+                                <p class="location"><i class="fas fa-location-dot"></i> China</p>
+                            </div>
+                            <div class="content-column">
+                                <h3 class="entry-title">Algorithm Engineer Intern</h3>
+                                <p class="entry-subtitle">DiDi Chuxing, Beijing, China</p>
+                                <ul class="entry-details">
+                                    <li>Researched and implemented Autopilot algorithms</li>
+                                    <li>Improved code quality of SLAM in Voyager team</li>
                                 </ul>
                             </div>
                         </div>
@@ -541,21 +608,6 @@
                                     <li>Research Interest: Physics-based Simulation for Computer Graphics</li>
                                     <li>Adviser: Prof. Demetri Terzopoulos and Prof. Chenfanfu Jiang</li>
                                     <li>Focus Areas: Physics-based simulation; High performance computing</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="cv-entry">
-                            <div class="date-column">
-                                <span class="date-badge">Jun 2021 - Sep 2021</span>
-                                <p class="location"><i class="fas fa-location-dot"></i> USA</p>
-                            </div>
-                            <div class="content-column">
-                                <h3 class="entry-title">Research Intern</h3>
-                                <p class="entry-subtitle"><a href="https://research.adobe.com/">Adobe Research</a></p>
-                                <ul class="entry-details">
-                                    <li>Project: Fast Fluid Sculpting</li>
-                                    <li>Mentor: Jui-Hsien Wang, Danny Kaufman, Jérémie Dumas, Timothy Langlois</li>
                                 </ul>
                             </div>
                         </div>
@@ -671,7 +723,7 @@
                 </div>
 
                 <!-- Education Section -->
-                <div class="cv-section">
+                <div class="cv-section" id="education">
                     <div class="cv-card">
                         <h2 class="cv-card-title">Education</h2>
                         
@@ -751,7 +803,7 @@
                 </div>
 
                 <!-- Languages Section -->
-                <div class="cv-section">
+                <div class="cv-section" id="languages">
                     <div class="cv-card">
                         <h2 class="cv-card-title">Languages</h2>
                         
@@ -792,7 +844,6 @@
 
         <footer>
             <p>All rights reserved | Design customized by Yuxing Qiu.</p>
-            <p>Previous homepage preserved at <a href="index_1.html">index_1.html</a>.</p>
         </footer>
     </div>
 

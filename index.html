@@ -101,19 +101,37 @@
 
         .intro {
             display: grid;
-            grid-template-columns: 162px minmax(0, 1fr);
-            gap: 28px;
-            align-items: start;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 30px;
+            align-items: center;
             padding-bottom: 26px;
             border-bottom: 1px solid var(--rule);
         }
 
+        .portrait-wrap {
+            position: relative;
+            width: 220px;
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--soft);
+        }
+
+        .portrait-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            border-radius: inherit;
+            box-shadow: inset 0 0 18px 8px rgba(208, 203, 190, 0.65);
+        }
+
         .portrait {
-            width: 162px;
-            aspect-ratio: 1;
-            border-radius: 50%;
+            display: block;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            border: 1px solid var(--rule);
+            object-position: center top;
             background: var(--soft);
         }
 
@@ -431,8 +449,8 @@
                 grid-template-columns: 1fr;
             }
 
-            .portrait {
-                width: 136px;
+            .portrait-wrap {
+                width: 180px;
             }
 
             .edu-grid {
@@ -480,35 +498,40 @@
         <header class="topbar">
             <a class="brand" href="index.html">Yuxing Qiu</a>
             <nav class="nav" aria-label="Primary navigation">
-                <a href="index.html">about</a>
-                <a href="index.html#publications">publications</a>
-                <a href="cv.html">cv</a>
-                <a href="about.html">more about</a>
+                <a href="index.html">About</a>
+                <a href="index.html#publications">Publications</a>
+                <a href="cv.html">CV</a>
+                <a href="about.html">More About</a>
             </nav>
         </header>
 
         <main>
             <!-- About Section - Always visible -->
             <section class="intro" id="about">
-                <img class="portrait" src="images/author1.jpg" alt="Yuxing Qiu">
+                <div class="portrait-wrap">
+                    <img class="portrait" src="images/author1.jpg" alt="Yuxing Qiu">
+                </div>
                 <div>
                     <h1>Yuxing Qiu</h1>
                     <p class="subtitle">Senior Researcher at Tencent America LightSpeed Studios</p>
                     <p>
-                        I'm currently a Senior Researcher at Tencent America LightSpeed Studios, working on game
-                        rendering and simulation support, as well as explorations in world models and generative dynamics.
+                        I'm currently a Senior Researcher at <a href="https://www.lightspeed-studios.com">Tencent America LightSpeed Studios</a>, working on 
+                        real-time physics simulation and rendering for game development, 
+                        as well as exploring world models and generative dynamics.
                     </p>
                     <p>
-                        I received my Ph.D. in Computer Science from
+                        Previously, I received my Ph.D. from
                         <a href="https://www.cs.ucla.edu/">UCLA Computer Science</a>,
                         co-advised by
                         <a href="http://web.cs.ucla.edu/~dt/">Prof. Demetri Terzopoulos</a>
                         and
                         <a href="https://www.math.ucla.edu/~cffjiang/">Prof. Chenfanfu Jiang</a>.
-                        My research background focuses on high performance computing and physics-based simulation.
+                        My research background focused on high-performance computing, physics-based simulation, generative dynamics and multi-modal data generation.
                     </p>
+                    <p>
+                        Feel free to contact me: yuxqiu [at] gmail [dot] com.
+                    </p>                    
                     <div class="contact" aria-label="Contact links">
-                        <a href="mailto:yuxqiu@gmail.com">yuxqiu@gmail.com</a>
                         <a href="https://www.linkedin.com/in/yuxing-qiu/">LinkedIn</a>
                         <a href="about.html">More About Me</a>
                     </div>
@@ -546,8 +569,8 @@
                                 <p class="meta">ACM Transactions on Graphics, 43(6), Article 207, 2024</p>
                                 <div class="links">
                                     <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/">WEB</a>
+                                    <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/volumetric_homogenization-siggraphasia2024.pdf">PAPER</a>
                                     <a href="https://doi.org/10.1145/3687911">DOI</a>
-                                    <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/volumetric_homogenization-siggraphasia2024.pdf">PDF</a>
                                 </div>
                             </div>
                         </article>
@@ -559,11 +582,11 @@
                             <div>
                                 <span class="venue">CVPR 2024</span>
                                 <h3>PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics</h3>
-                                <p class="authors">Tianyi Xie*, Zeshun Zong*, <strong>Yuxing Qiu*</strong>, Xuan Li*, Yutao Feng, Yin Yang, Chenfanfu Jiang</p>
+                                <p class="authors">Tianyi Xie*, Zeshun Zong*, <strong>Yuxing Qiu*</strong>(*equal contributions), Xuan Li*, Yutao Feng, Yin Yang, Chenfanfu Jiang</p>
                                 <p class="meta">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024</p>
                                 <div class="links">
                                     <a href="https://xpandora.github.io/PhysGaussian/">WEB</a>
-                                    <a href="https://arxiv.org/abs/2311.12198">ARXIV</a>
+                                    <a href="https://arxiv.org/abs/2311.12198">PAPER</a>
                                     <a href="https://github.com/XPandora/PhysGaussian">CODE</a>
                                 </div>
                             </div>
@@ -574,13 +597,16 @@
                                 <img class="pub-thumb" src="publication/tpanet2023/tpa_preview.gif" alt="TPA-Gen preview">
                             </a>
                             <div>
-                                <span class="venue">arXiv 2022</span>
+                                <span class="venue">arXiv 2022/2023</span>
                                 <h3>TPA-Gen: A Multi-modal Data Generative Method for Text and Physics-based Animation</h3>
                                 <p class="authors"><strong>Yuxing Qiu</strong>, Feng Gao, Minchen Li, Yin Yang, Chenfanfu Jiang</p>
                                 <p class="meta">arXiv:2211.13887</p>
                                 <div class="links">
-                                    <a href="https://arxiv.org/abs/2211.13887">ARXIV</a>
                                     <a href="https://sites.google.com/view/tpa-net">WEB</a>
+                                    <a href="https://openreview.net/
+                                    /e189289905d873614396c015d489e6653230f46e.pdf">PAPER-V2</a>
+                                    <a href="https://arxiv.org/abs/2211.13887">PAPER-V1</a>
+                                    <a href="https://openreview.net/attachment?id=G7M3f3Ditm&name=supplementary_material">SUPP</a>
                                 </div>
                             </div>
                         </article>
@@ -596,7 +622,7 @@
                                 <p class="meta">ACM Transactions on Graphics 2022 (will present at SIGGRAPH2023)</p>
                                 <div class="links">
                                     <a href="https://dl.acm.org/doi/10.1145/3570160">PAPER</a>
-                                    <span>CODE Coming Soon</span>
+                                    <!-- <span>CODE Coming Soon</span> -->
                                 </div>
                             </div>
                         </article>
@@ -626,14 +652,14 @@
                                 <span class="venue">SIGGRAPH 2020</span>
                                 <h3>A Massively Parallel and Scalable Multi-GPU Material Point Method</h3>
                                 <p class="authors">
-                                    Xinlei Wang*, <strong>Yuxing Qiu*(equal contributions)</strong>, Stuart R. Slattery,
+                                    Xinlei Wang*, <strong>Yuxing Qiu*</strong>(*equal contributions), Stuart R. Slattery,
                                     Yu Fang, Minchen Li, Song-Chun Zhu, Yixin Zhu, Min Tang, Dinesh Manocha,
                                     Chenfanfu Jiang
                                 </p>
                                 <p class="meta">ACM Transactions on Graphics (SIGGRAPH), 2020</p>
                                 <div class="links">
                                     <a href="https://sites.google.com/view/siggraph2020-multigpu">WEB</a>
-                                    <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/paper.pdf">PDF</a>
+                                    <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/paper.pdf">PAPER</a>
                                     <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/supp.pdf">SUPP</a>
                                     <a href="https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Fpenn-graphics-research%2Fclaymore&sa=D&sntz=1&usg=AFQjCNFM5CzY3s88CcldJbBLoyMHA68Olw">CODE</a>
                                 </div>
@@ -651,7 +677,7 @@
                                 <p class="meta">ACM Turing Celebration Conference (ACM TURC), 2019</p>
                                 <div class="links">
                                     <a href="https://xuxie1031.github.io/projects/VRGym/VRGymProj.html">WEB</a>
-                                    <a href="https://yuxingqiu.github.io/publication/vrgym2019/paper.pdf">PDF</a>
+                                    <a href="https://yuxingqiu.github.io/publication/vrgym2019/paper.pdf">PAPER</a>
                                     <a href="https://yuxingqiu.github.io/publication/vrgym2019/supp.pdf">SUPP</a>
                                 </div>
                             </div>
@@ -684,7 +710,7 @@
                                 <p class="meta">Computer Animation and Virtual Worlds, 2016, doi:10.1002/cav.1741</p>
                                 <div class="links">
                                     <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cav.1741">WEB</a>
-                                    <a href="https://onlinelibrary.wiley.com/doi/epdf/10.1002/cav.1741">PDF</a>
+                                    <a href="https://onlinelibrary.wiley.com/doi/epdf/10.1002/cav.1741">PAPER</a>
                                 </div>
                             </div>
                         </article>

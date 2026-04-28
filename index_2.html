@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yuxing Qiu @ UCLA</title>
+    <style>
+        :root {
+            --bg: #fbfaf7;
+            --text: #24211f;
+            --muted: #6c6660;
+            --rule: #dfd8cf;
+            --accent: #9f1d20;
+            --accent-dark: #721417;
+            --soft: #f3efe8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.62;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        a:hover,
+        a:focus {
+            color: var(--accent-dark);
+            text-decoration: underline;
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 26px 26px 58px;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            padding: 12px 0 13px;
+            background: rgba(251, 250, 247, 0.96);
+            border-bottom: 1px solid var(--rule);
+            backdrop-filter: blur(8px);
+        }
+
+        .brand {
+            color: var(--text);
+            font-weight: 700;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            font-size: 0.95rem;
+        }
+
+        .nav a {
+            color: var(--text);
+        }
+
+        .nav a:hover,
+        .nav a:focus {
+            color: var(--accent);
+        }
+
+        main {
+            padding-top: 34px;
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: 162px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+            padding-bottom: 26px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        .portrait {
+            width: 162px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--rule);
+            background: var(--soft);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            line-height: 1.25;
+            color: var(--text);
+        }
+
+        h1 {
+            margin-top: -6px;
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            margin-bottom: 13px;
+            padding-top: 4px;
+        }
+
+        h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+        }
+
+        p {
+            margin: 0 0 12px;
+        }
+
+        .subtitle {
+            margin: 7px 0 18px;
+            color: var(--muted);
+            font-size: 1.02rem;
+        }
+
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 16px;
+            margin-top: 14px;
+            font-size: 0.95rem;
+        }
+
+        section {
+            padding: 30px 0 4px;
+            border-bottom: 1px solid var(--rule);
+        }
+
+        section:last-of-type {
+            border-bottom: 0;
+        }
+
+        .section-note {
+            color: var(--muted);
+            max-width: 760px;
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            margin-top: 18px;
+        }
+
+        .edu-item,
+        .experience-item {
+            padding-top: 15px;
+            border-top: 1px solid var(--rule);
+        }
+
+        .edu-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border: 1px solid var(--rule);
+            background: var(--soft);
+        }
+
+        .meta {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .pub-list,
+        .experience-list {
+            display: grid;
+            gap: 0;
+        }
+
+        .publication {
+            display: grid;
+            grid-template-columns: 168px minmax(0, 1fr);
+            gap: 18px;
+            padding: 20px 0;
+            border-top: 1px solid var(--rule);
+        }
+
+        .publication:first-child,
+        .experience-item:first-child {
+            margin-top: 8px;
+        }
+
+        .pub-thumb {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border: 1px solid var(--rule);
+            background: var(--soft);
+        }
+
+        .pub-placeholder {
+            display: grid;
+            place-items: center;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            padding: 12px;
+            border: 1px solid var(--rule);
+            background: var(--soft);
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
+        }
+
+        .venue {
+            display: inline-block;
+            margin-bottom: 4px;
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .authors {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 9px;
+            font-size: 0.88rem;
+        }
+
+        .links a,
+        .links span {
+            display: inline-block;
+            padding: 1px 7px 2px;
+            border: 1px solid var(--rule);
+            background: #fffdf9;
+            color: var(--accent);
+        }
+
+        .links span {
+            color: var(--muted);
+        }
+
+        .experience-item {
+            padding-bottom: 18px;
+        }
+
+        .experience-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 4px;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 0.91rem;
+            white-space: nowrap;
+        }
+
+        ul {
+            margin: 8px 0 0;
+            padding-left: 19px;
+        }
+
+        li {
+            margin: 3px 0;
+        }
+
+        footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--rule);
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 720px) {
+            .page {
+                padding: 18px 18px 42px;
+            }
+
+            .topbar {
+                position: static;
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .nav {
+                justify-content: flex-start;
+                gap: 12px;
+            }
+
+            .intro,
+            .publication {
+                grid-template-columns: 1fr;
+            }
+
+            .portrait {
+                width: 136px;
+            }
+
+            .edu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pub-thumb,
+            .pub-placeholder {
+                max-width: 260px;
+            }
+
+            .experience-head {
+                display: block;
+            }
+
+            .date {
+                display: block;
+                margin-top: 2px;
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header class="topbar">
+            <a class="brand" href="index.html">Yuxing Qiu</a>
+            <nav class="nav" aria-label="Primary navigation">
+                <a href="#about">about</a>
+                <a href="#education">education</a>
+                <a href="#publications">publications</a>
+                <a href="#experience">experience</a>
+                <a href="about.html">old about</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="intro" id="about">
+                <img class="portrait" src="images/author1.jpg" alt="Yuxing Qiu">
+                <div>
+                    <h1>Yuxing Qiu</h1>
+                    <p class="subtitle">Ph.D. Candidate in Computer Science at University of California, Los Angeles</p>
+                    <p>
+                        I'm currently pursuing a Ph.D. at
+                        <a href="https://www.cs.ucla.edu/">UCLA Computer Science</a>,
+                        co-adviced by
+                        <a href="http://web.cs.ucla.edu/~dt/">Prof. Demetri Terzopoulos</a>
+                        and
+                        <a href="https://www.math.ucla.edu/~cffjiang/">Prof. Chenfanfu Jiang</a>.
+                    </p>
+                    <p>
+                        My research interests focus on high performance computing and physics-based simulation.
+                        Before that I worked at <a href="http://vcla.stat.ucla.edu/">VCLA</a>, studing physical
+                        commonsense and cognitive simulation.
+                    </p>
+                    <div class="contact" aria-label="Contact links">
+                        <a href="mailto:yxqiu@g.ucla.edu">yxqiu@g.ucla.edu</a>
+                        <a href="https://www.linkedin.com/in/yuxing-qiu/">LinkedIn</a>
+                        <a href="about.html">More About Me</a>
+                    </div>
+                </div>
+            </section>
+
+            <section id="education">
+                <h2>Education</h2>
+                <p class="section-note">
+                    I am now a Ph.D. candidate in Computer Science at University of California, Los Angeles.
+                    Before that I received M.S. and B.Eng. in Computer Science from Beihang University.
+                </p>
+                <div class="edu-grid">
+                    <article class="edu-item">
+                        <a href="http://www.ucla.edu/">
+                            <img class="edu-image" src="images/UCLA.jpg" alt="University of California, Los Angeles">
+                        </a>
+                        <span class="venue">UCLA</span>
+                        <h3><a href="https://www.cs.ucla.edu/">University of California, Los Angeles</a></h3>
+                        <p class="meta">PhD in Computer Science | Present</p>
+                    </article>
+                    <article class="edu-item">
+                        <a href="https://ev.buaa.edu.cn/">
+                            <img class="edu-image" src="images/beihang.jpg" alt="Beihang University">
+                        </a>
+                        <span class="venue">BUAA</span>
+                        <h3><a href="https://ev.buaa.edu.cn/">Beihang University</a></h3>
+                        <p class="meta">M.S. in Computer Science | <a href="http://vrlab.buaa.edu.cn/">BUAA-VR</a> | March 2018</p>
+                        <p class="meta">B.Eng. in Computer Science | June 2015</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="publications">
+                <h2>Publications</h2>
+                <div class="pub-list">
+                    <article class="publication">
+                        <a href="https://xpandora.github.io/PhysGaussian/">
+                            <img class="pub-thumb" src="publication/physgaussian2024/preview.jpg" alt="PhysGaussian preview">
+                        </a>
+                        <div>
+                            <span class="venue">CVPR 2024</span>
+                            <h3>PhysGaussian: Physics-Integrated 3D Gaussians for Generative Dynamics</h3>
+                            <p class="authors">Tianyi Xie*, Zeshun Zong*, <strong>Yuxing Qiu*</strong>, Xuan Li*, Yutao Feng, Yin Yang, Chenfanfu Jiang</p>
+                            <p class="meta">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024</p>
+                            <div class="links">
+                                <a href="https://xpandora.github.io/PhysGaussian/">WEB</a>
+                                <a href="https://arxiv.org/abs/2311.12198">ARXIV</a>
+                                <a href="https://github.com/XPandora/PhysGaussian">CODE</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://sites.google.com/view/tpa-net">
+                            <img class="pub-thumb" src="publication/tpanet2023/tpa_preview.gif" alt="TPA-Net preview">
+                        </a>
+                        <div>
+                            <span class="venue">arXiv 2022</span>
+                            <h3>TPA-Net: Generate A Dataset for Text to Physics-based Animation</h3>
+                            <p class="authors"><strong>Yuxing Qiu</strong>, Feng Gao, Minchen Li, Govind Thattai, Yin Yang, Chenfanfu Jiang</p>
+                            <p class="meta">Arxiv 2211.13887</p>
+                            <div class="links">
+                                <a href="https://arxiv.org/abs/2211.13887">PREPRINT</a>
+                                <a href="https://sites.google.com/view/tpa-net">WEB</a>
+                                <span>CODE Coming Soon</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://openreview.net/forum?id=G7M3f3Ditm">
+                            <img class="pub-thumb" src="publication/tpagen2024/preview.png" alt="TPA-Gen preview">
+                        </a>
+                        <div>
+                            <span class="venue">OpenReview 2024</span>
+                            <h3>TPA-Gen: A Multi-modal Data Generative Method for Text and Physics-based Animation</h3>
+                            <p class="authors"><strong>Yuxing Qiu</strong>, Feng Gao, Minchen Li, Yin Yang, Chenfanfu Jiang</p>
+                            <p class="meta">ICLR 2024 Conference Withdrawn Submission</p>
+                            <div class="links">
+                                <a href="https://openreview.net/forum?id=G7M3f3Ditm">OPENREVIEW</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://dl.acm.org/doi/10.1145/3570160">
+                            <img class="pub-thumb" src="publication/mpimpm2022/image.jpg" alt="A Sparse Distributed Gigascale Resolution Material Point Method">
+                        </a>
+                        <div>
+                            <span class="venue">ACM TOG 2022</span>
+                            <h3>A Sparse Distributed Gigascale Resolution Material Point Method</h3>
+                            <p class="authors"><strong>Yuxing Qiu</strong>, Samuel T. Reeve, Minchen Li, Yin Yang, Stuart R. Slattery, Chenfanfu Jiang</p>
+                            <p class="meta">ACM Transactions on Graphics 2022 (will present at SIGGRAPH2023)</p>
+                            <div class="links">
+                                <a href="https://dl.acm.org/doi/10.1145/3570160">PAPER</a>
+                                <span>CODE Coming Soon</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/">
+                            <img class="pub-thumb" src="publication/volhomo2024/preview.jpg" alt="Volumetric Homogenization preview">
+                        </a>
+                        <div>
+                            <span class="venue">SIGGRAPH Asia 2024</span>
+                            <h3>Volumetric Homogenization for Knitwear Simulation</h3>
+                            <p class="authors">Chun Yuan*, Haoyang Shi*, Lei Lan, <strong>Yuxing Qiu</strong>, Cem Yuksel, Huamin Wang, Chenfanfu Jiang, Kui Wu, Yin Yang</p>
+                            <p class="meta">ACM Transactions on Graphics, 43(6), Article 207, 2024</p>
+                            <div class="links">
+                                <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/">WEB</a>
+                                <a href="https://doi.org/10.1145/3687911">DOI</a>
+                                <a href="https://graphics.cs.utah.edu/research/projects/volumetric_homogenization/volumetric_homogenization-siggraphasia2024.pdf">PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://sites.google.com/view/siggraph2020-multigpu">
+                            <img class="pub-thumb" src="publication/mpmgpu2020siggraph/image.jpg" alt="A Massively Parallel and Scalable Multi-GPU Material Point Method">
+                        </a>
+                        <div>
+                            <span class="venue">SIGGRAPH 2020</span>
+                            <h3>A Massively Parallel and Scalable Multi-GPU Material Point Method</h3>
+                            <p class="authors">
+                                Xinlei Wang*, <strong>Yuxing Qiu*(equal contributions)</strong>, Stuart R. Slattery,
+                                Yu Fang, Minchen Li, Song-Chun Zhu, Yixin Zhu, Min Tang, Dinesh Manocha,
+                                Chenfanfu Jiang
+                            </p>
+                            <p class="meta">ACM Transactions on Graphics (SIGGRAPH), 2020</p>
+                            <div class="links">
+                                <a href="https://sites.google.com/view/siggraph2020-multigpu">WEB</a>
+                                <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/paper.pdf">PDF</a>
+                                <a href="https://yuxingqiu.github.io/publication/mpmgpu2020siggraph/supp.pdf">SUPP</a>
+                                <a href="https://www.google.com/url?q=https%3A%2F%2Fgithub.com%2Fpenn-graphics-research%2Fclaymore&sa=D&sntz=1&usg=AFQjCNFM5CzY3s88CcldJbBLoyMHA68Olw">CODE</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://joss.theoj.org/papers/10.21105/joss.04115">
+                            <img class="pub-thumb" src="publication/cabana2022/preview_firstpage.png" alt="Cabana preview">
+                        </a>
+                        <div>
+                            <span class="venue">JOSS 2022</span>
+                            <h3>Cabana: A Performance Portable Library for Particle-Based Simulations</h3>
+                            <p class="authors">Stuart Slattery, Samuel Temple Reeve, Christoph Junghans, Damien Lebrun-Grandié, Robert Bird, Guangye Chen, Shane Fogerty, <strong>Yuxing Qiu</strong>, and 8 more authors</p>
+                            <p class="meta">Journal of Open Source Software, 7(72), 4115, 2022</p>
+                            <div class="links">
+                                <a href="https://joss.theoj.org/papers/10.21105/joss.04115">PAPER</a>
+                                <a href="https://doi.org/10.21105/joss.04115">DOI</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://xuxie1031.github.io/projects/VRGym/VRGymProj.html">
+                            <img class="pub-thumb" src="publication/vrgym2019/system.png" alt="VRGym: A Virtual Testbed for Physical and Interactive AI">
+                        </a>
+                        <div>
+                            <span class="venue">ACM TURC 2019</span>
+                            <h3>VRGym: A Virtual Testbed for Physical and Interactive AI</h3>
+                            <p class="authors">Xu Xie, Hangxin Liu, Zhenliang Zhang, <strong>Yuxing Qiu</strong>, Feng Gao, Siyuan Qi, Yixin Zhu, Song-Chun Zhu</p>
+                            <p class="meta">ACM Turing Celebration Conference (ACM TURC), 2019</p>
+                            <div class="links">
+                                <a href="https://xuxie1031.github.io/projects/VRGym/VRGymProj.html">WEB</a>
+                                <a href="https://yuxingqiu.github.io/publication/vrgym2019/paper.pdf">PDF</a>
+                                <a href="https://yuxingqiu.github.io/publication/vrgym2019/supp.pdf">SUPP</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://kuiwuchn.github.io/rtstitch.html">
+                            <img class="pub-thumb" src="publication/rtknit2025/preview.jpg" alt="Real-Time Knit preview">
+                        </a>
+                        <div>
+                            <span class="venue">SIGGRAPH 2025</span>
+                            <h3>Real-Time Knit Deformation and Rendering</h3>
+                            <p class="authors">Tao Huang*, Haoyang Shi*, Mengdi Wang*, <strong>Yuxing Qiu</strong>, Yin Yang, Kui Wu</p>
+                            <p class="meta">ACM Transactions on Graphics, 44(4), 2025</p>
+                            <div class="links">
+                                <a href="https://kuiwuchn.github.io/rtstitch.html">WEB</a>
+                                <a href="https://doi.org/10.1145/3731184">DOI</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cav.1741">
+                            <img class="pub-thumb" src="images/pub_detailEnhance.jpg" alt="Novel Fluid Detail Enhancement">
+                        </a>
+                        <div>
+                            <span class="venue">CAVW 2016</span>
+                            <h3>Novel Fluid Detail Enhancement based on Multi-Layer Depth Regression Analysis and FLIP Fluid Simulation</h3>
+                            <p class="authors"><strong>Yuxing Qiu</strong>, Lipeng Yang, Shuai Li, Qing Xia, Hong Qin, and Aimin Hao</p>
+                            <p class="meta">Computer Animation and Virtual Worlds, 2016, doi:10.1002/cav.1741</p>
+                            <div class="links">
+                                <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/cav.1741">WEB</a>
+                                <a href="https://onlinelibrary.wiley.com/doi/epdf/10.1002/cav.1741">PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="http://gb.oversea.cnki.net/KCMS/detail/detail.aspx?filename=CN110335275A&dbcode=SCPD">
+                            <img class="pub-thumb" src="images/render_1.jpg" alt="Spatiotemporal Vectorization of Fluid Surface">
+                        </a>
+                        <div>
+                            <span class="venue">Chinese Patent 2019</span>
+                            <h3>Spatiotemporal Vectorization of Fluid Surface based on Trivariate Biharmonic B-splines</h3>
+                            <p class="authors">Shuai Li, Yang Gao, <strong>Yuxing Qiu</strong>, and Y. Yang</p>
+                            <p class="meta">Chinese patent: CN110335275A, 2019</p>
+                            <p class="meta">Master thesis; Mentor: S. Li; Equally uninvolved: Y. Gao and Y. Yang</p>
+                            <div class="links">
+                                <a href="http://gb.oversea.cnki.net/KCMS/detail/detail.aspx?filename=CN110335275A&dbcode=SCPD">LINK</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="publication">
+                        <a href="http://xueshu.baidu.com/s?wd=paperuri%3A%280be4191d36d38186ca67d0468091f7e8%29&filter=sc_long_sign&tn=SE_xueshusource_2kduw22v&sc_vurl=http%3A%2F%2Fd.g.wanfangdata.com.cn%2FPatent_CN201510751673.5.aspx&ie=utf-8&sc_us=13365563984825486147">
+                            <img class="pub-thumb" src="images/randomForest1.jpg" alt="A Chest X-ray Rib Detection Method">
+                        </a>
+                        <div>
+                            <span class="venue">Chinese Patent 2016</span>
+                            <h3>A Chest X-ray Rib Detection Method based on Random Forest Regression</h3>
+                            <p class="authors">Shuai Li, <strong>Yuxing Qiu</strong>, Aimin Hao, Hong Qin, and Qinping Zhao</p>
+                            <p class="meta">Chinese patent: CN105389589A[P], 2016</p>
+                            <p class="meta">Mentor: S. Li, A. Hao, Q. Hong, and Q. Zhao</p>
+                            <div class="links">
+                                <a href="http://xueshu.baidu.com/s?wd=paperuri%3A%280be4191d36d38186ca67d0468091f7e8%29&filter=sc_long_sign&tn=SE_xueshusource_2kduw22v&sc_vurl=http%3A%2F%2Fd.g.wanfangdata.com.cn%2FPatent_CN201510751673.5.aspx&ie=utf-8&sc_us=13365563984825486147">LINK</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2>Experience</h2>
+                <div class="experience-list">
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Graduate Student Researcher</h3>
+                            <span class="date">Sep 2021 - Present</span>
+                        </div>
+                        <p class="meta"><a href="http://www.ucla.edu/">University of California, Los Angeles</a></p>
+                        <ul>
+                            <li>Research Interest: Physics-based Simulation for Computer Graphics</li>
+                            <li>Adviser: Prof. Demetri Terzopoulos and Prof. Chenfanfu Jiang</li>
+                            <li>Focus Areas: Physics-based simulation; High performance computing</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Research Intern</h3>
+                            <span class="date">Jun 2021 - Sep 2021</span>
+                        </div>
+                        <p class="meta"><a href="https://research.adobe.com/">Adobe Research</a></p>
+                        <ul>
+                            <li>Project: Fast Fluid Sculpting</li>
+                            <li>Mentor: Jui-Hsien Wang, Danny Kaufman, Jérémie Dumas, Timothy Langlois</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Graduate Student Researcher</h3>
+                            <span class="date">Sep 2018 - Jun 2021</span>
+                        </div>
+                        <p class="meta">
+                            <a href="http://vcla.stat.ucla.edu/">Center of Vision, Cognition, Learning, and Autonomy</a>
+                            at <a href="http://www.ucla.edu/">University of California, Los Angeles</a>
+                        </p>
+                        <ul>
+                            <li>Research Interest: Physics-based Simulation for Computer Graphics and Cognitive Science</li>
+                            <li>Adviser: Prof. Song-Chun Zhu</li>
+                            <li>Focus Areas: Physics-based HPC-oriented Simulation, Simulation in VR, Cognitive Mechanism for Mental Simulation</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Visiting Researcher</h3>
+                            <span class="date">Jul 2019 - Feb 2020</span>
+                        </div>
+                        <p class="meta">
+                            <a href="http://cg.cis.upenn.edu/">SIG Center of Computer Graphics</a>
+                            at <a href="https://www.upenn.edu/">University of Pennsylvania</a>
+                        </p>
+                        <ul>
+                            <li>Research Interest: Physics-based Simulation for Graphicse</li>
+                            <li>Adviser: Prof. Chenfanfu Jiang</li>
+                            <li>Focus Areas: Material Point Method, HPC-oriented Multi-GPU based Multi-physics Simulation (Elasticity and Plasticity)</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Graduate Student Researcher</h3>
+                            <span class="date">Jul 2018 - Aug 2018</span>
+                        </div>
+                        <p class="meta">Media Computing and Intelligent Systems Lab at BIT, Beijing, China</p>
+                        <ul>
+                            <li>Cognitive analysis of containers</li>
+                            <li>Liquid transfer by Unreal+Flex</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Graduate Student Researcher</h3>
+                            <span class="date">Jun 2014 - Apr 2018</span>
+                        </div>
+                        <p class="meta">State Key Lab of VR at Beihang University, Beijing, China</p>
+                        <ul>
+                            <li>Project 1: 3D Reconstruction of Fluid Scene Driven by Fluid Video and Spatiotemporal Vectorization of Fluid Surface</li>
+                            <li>Project 2: FLIP Fluid Detail Enhancement</li>
+                            <li>Project 3: A Chest X-ray Rib Detecting Method based on Random Forest Regression</li>
+                            <li>Project 4: Computer vision project (generation of cylindrical panorama; image alignment and edge detection)</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Algorithm Engineer Intern</h3>
+                            <span class="date">May 2017 - Jun 2017</span>
+                        </div>
+                        <p class="meta">DiDi Chuxing (Chinese Uber), Beijing, China</p>
+                        <ul>
+                            <li>Researched and implemented Autopilot algorithms</li>
+                            <li>Improved code quality of Simultaneous Localization and Mapping (SLAM) in Voyager team</li>
+                        </ul>
+                    </article>
+
+                    <article class="experience-item">
+                        <div class="experience-head">
+                            <h3>Teaching Assistant</h3>
+                            <span class="date">Sep 2020 - Present; Sep 2015 - Feb 2016</span>
+                        </div>
+                        <p class="meta">University of California, Los Angeles, United States</p>
+                        <ul>
+                            <li>Fall2020-CS181: <a href="https://hackmd.io/@raghum/introtcs">Introduction to Theoretical Computer Science</a></li>
+                            <li>Winter2021-CS97: <a href="https://web.cs.ucla.edu/classes/winter21/cs97-1/index.html">Software Construction</a></li>
+                            <li>Spring2021-CS35L: <a href="https://web.cs.ucla.edu/classes/spring21/cs35L/index.html">Software Construction</a></li>
+                            <li>Fall2021-CS35L: <a href="https://web.cs.ucla.edu/classes/fall21/cs35L/index.html">Software Construction</a></li>
+                        </ul>
+                        <p class="meta">Beihang University, Beijing, China</p>
+                        <ul>
+                            <li>Data Structure</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>All rights reserved | Design customized by Yuxing Qiu.</p>
+            <p>Previous homepage preserved at <a href="index_1.html">index_1.html</a>.</p>
+        </footer>
+    </div>
+</body>
+
+</html>
